@@ -4,7 +4,6 @@ import Link from "next/link";
 import { goals, profiles, recommend } from "@/content/brief";
 import { priceLabel } from "@/lib/money";
 import { updateVisitor, useVisitor } from "@/lib/visitor";
-import { Swap } from "@/components/motion/swap";
 import { ButtonLink } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { Section, SectionTitle } from "@/components/ui/section";
@@ -35,7 +34,7 @@ export function HomeBrief() {
 
         <div className="flex min-w-0 flex-[1_1_21.25rem] flex-col items-start gap-3.5">
           <aside aria-label="Édition recommandée" aria-live="polite" className="tone-vert w-full rounded-3xl p-7">
-            <Swap id={edition.slug} className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3">
               <span className="label tracking-[0.08em]">
                 Édition {edition.code} · {edition.delay}
               </span>
@@ -45,7 +44,7 @@ export function HomeBrief() {
               <ButtonLink href="/brief" variant="solid" arrow className="mt-2 min-h-12! text-body! text-blanc!">
                 Continuer mon brief
               </ButtonLink>
-            </Swap>
+            </div>
           </aside>
           <Link href="#editions" className="text-body text-tone-accent underline hover:text-tone-title">
             Voir toutes les éditions

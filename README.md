@@ -21,9 +21,8 @@ src/
     (accueil)/         accueil ; sa section « Trois rives » tient lieu de pied de page
     (site)/            toutes les autres pages, avec le pied de page commun
     actions.ts         Server Actions (brief, commande, newsletter)
-    globals.css        tokens (@theme), tons (tone-*), utilitaires, états initiaux des animations
+    globals.css        tokens (@theme), tons (tone-*), utilitaires
   components/
-    motion/            animations GSAP du catalogue 03.4
     ui/                primitives : boutons, puces, champs, cartes photo, sections, FAQ
     layout/            en-tête barre → pastille, menu mobile (<dialog>), barre mobile, pied de page
     sections/          blocs de page (cartes, filtres, sommaire, choix du palier…)
@@ -43,19 +42,15 @@ src/
 
 ## Mouvement
 
-Toujours importer GSAP depuis `lib/gsap.ts` : plugins, durées et courbes (`observe`, `strike`, `sortie`) y sont déclarés une seule fois.
+Par choix, **seule la navigation est animée** ; les autres animations du catalogue 03.4 ont été retirées. Tout passe par `lib/gsap.ts`.
 
 | Animation | Fichier | Geste |
 | --- | --- | --- |
-| L'affût | `motion/strike.tsx` | Accueil : 1,5 s de calme, puis le titre frappe en 300 ms |
-| La bascule | `motion/section-lids.tsx` | Paupière horizontale à chaque passage noir ↔ blanc, 700 ms |
-| L'œil qui guette | `motion/eye-dot.tsx` | Le point vert du logo suit le curseur |
-| Chiffre qui compte | `motion/counter.tsx` | 0 → valeur en 1,2 s |
-| Le trait prend corps | `motion/croc-line.tsx` | Niveau T3 : le croc se dessine au trait (récits) |
 | Barre → pastille | `layout/header.tsx` | GSAP Flip à 80 px de défilement, 300 ms |
-| Étapes, filtres, recommandation | `motion/swap.tsx` | Arrivée nette du nouveau contenu, 220 ms |
+| Panneaux Services, Villes, Langue | `layout/header.tsx` | Apparition en 220 ms |
+| Menu mobile | `layout/mobile-menu.tsx` | Entrées en cascade, 220 ms chacune |
 
-`prefers-reduced-motion` : ni affût, ni bascule, ni compteur ; fondus de 150 ms. Le titre de l'accueil reste visible sans JavaScript, et une animation CSS de secours le révèle à 4 s si GSAP ne démarre pas.
+Ailleurs, il ne reste que les fondus de couleur au survol. Le sommaire des articles utilise ScrollTrigger pour repérer la section lue, sans rien animer. Avec `prefers-reduced-motion`, la barre change d'état sans transition et les panneaux apparaissent en fondu de 150 ms.
 
 ## Profil visiteur
 

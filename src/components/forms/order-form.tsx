@@ -7,7 +7,6 @@ import { formatAmount } from "@/lib/money";
 import { billableCities, quote } from "@/lib/order";
 import { methodsFor, type PaymentId } from "@/lib/payments";
 import { updateVisitor, useVisitor } from "@/lib/visitor";
-import { Swap } from "@/components/motion/swap";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { WhatsAppButton } from "@/components/ui/contact-button";
@@ -109,7 +108,7 @@ export function OrderForm({ edition, tier }: { edition: Edition; tier: Tier }) {
             <input type="hidden" name="tier" value={tier.id} />
             <input type="hidden" name="city" value={city.slug} />
 
-            <Swap id={step} className="flex flex-col gap-6">
+            <div className="flex flex-col gap-6">
               <h2 ref={heading} tabIndex={-1} className="display text-h2 tracking-[-0.02em] outline-none">
                 {step === 1 ? "Vos coordonnées" : "Paiement"}
               </h2>
@@ -147,7 +146,7 @@ export function OrderForm({ edition, tier }: { edition: Edition; tier: Tier }) {
                   </p>
                 </>
               )}
-            </Swap>
+            </div>
 
             {(errors.form ?? errors.payment) && (
               <p role="alert" className="text-body text-rose">

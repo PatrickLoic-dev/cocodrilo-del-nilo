@@ -6,7 +6,6 @@ import { budgetIds, budgetLabel, goalLabel, goals, profileLabel, profiles, recom
 import { cities } from "@/content/villes";
 import { priceLabel } from "@/lib/money";
 import { updateVisitor, useVisitor } from "@/lib/visitor";
-import { Swap } from "@/components/motion/swap";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { WhatsAppButton, WhatsAppTextLink } from "@/components/ui/contact-button";
@@ -67,7 +66,7 @@ export function BriefForm() {
 
         <Stepper label="Étapes du brief" steps={STEPS} current={step} />
 
-        <Swap id={step} className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
           <h2 ref={heading} tabIndex={-1} className="display text-h2 tracking-[-0.02em] outline-none">
             {TITLES[step - 1]}
           </h2>
@@ -94,7 +93,7 @@ export function BriefForm() {
           <div hidden={step !== LAST} className="flex flex-col gap-6 [[hidden]]:hidden">
             <ContactFields prefix="brief" errors={errors} />
           </div>
-        </Swap>
+        </div>
 
         {/* Clés distinctes : sinon React réutilise le bouton et le clic « Continuer » enverrait le formulaire */}
         <div className="flex flex-wrap justify-between gap-3 pt-2">
@@ -119,7 +118,7 @@ export function BriefForm() {
 
       <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3.5">
         <aside aria-label="Recommandation" aria-live="polite" className="tone-vert rounded-3xl p-7">
-          <Swap id={edition.slug} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <span className="label">Pour vous · édition {edition.code}</span>
             <span className="display text-t1">{edition.name}</span>
             <p className="text-copy leading-normal">{edition.short}</p>
@@ -130,7 +129,7 @@ export function BriefForm() {
             <p className="pt-2 text-small leading-normal">
               Vous êtes {profileLabel(profile)} à {city.name} et vous voulez {goalLabel(goal)}.
             </p>
-          </Swap>
+          </div>
         </aside>
         <Figure photo="reunion" alt="Réunion d’équipe autour d’une table" sizes="(min-width: 64rem) 420px, 100vw" className="aspect-4/3 rounded-3xl" />
         <p className="text-small text-tone-body">

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { articleHref, articles, rubrics, type Rubric } from "@/content/journal";
-import { Swap } from "@/components/motion/swap";
 import { ChipGroup } from "@/components/ui/chips";
 import { Lead, PageTitle, Section } from "@/components/ui/section";
 
@@ -31,7 +30,7 @@ export function JournalBrowser({ children }: { children: ReactNode }) {
         <p role="status" className="sr-only">
           {visible.length} articles affichés
         </p>
-        <Swap id={filter} className="grid cols-fill-85 gap-x-8 gap-y-12">
+        <div className="grid cols-fill-85 gap-x-8 gap-y-12">
           {visible.map((article) => {
             const href = articleHref(article);
             const body = (
@@ -53,7 +52,7 @@ export function JournalBrowser({ children }: { children: ReactNode }) {
               </div>
             );
           })}
-        </Swap>
+        </div>
       </Section>
     </>
   );

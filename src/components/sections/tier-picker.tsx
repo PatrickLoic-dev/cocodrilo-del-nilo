@@ -4,7 +4,6 @@ import { useId, useState, type ReactNode } from "react";
 import type { Edition, Tier } from "@/content/editions";
 import { dualPriceLabel } from "@/lib/money";
 import { orderHref } from "@/lib/order";
-import { Swap } from "@/components/motion/swap";
 import { ButtonLink } from "@/components/ui/button";
 import { RadioCard } from "@/components/ui/radio-card";
 
@@ -22,13 +21,13 @@ export function TierPicker({ edition, children }: { edition: Edition; children: 
         <div className="flex min-w-0 flex-[2_1_35rem] flex-col gap-6">{children}</div>
         <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3">
           <span className="label">Palier choisi</span>
-          <Swap id={tier.id} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <span className="display text-t2">{tier.name}</span>
             <span className="font-mono text-[1.125rem] text-tone-accent">{tierPrice(tier)}</span>
             <span className="text-body text-tone-body">
               {tier.scope} · {tier.delay}
             </span>
-          </Swap>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <ButtonLink href={orderHref(edition, tier)} arrow>
               Commander

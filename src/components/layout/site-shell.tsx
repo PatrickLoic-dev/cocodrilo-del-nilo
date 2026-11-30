@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SectionLids } from "@/components/motion/section-lids";
 import { Header } from "./header";
 import { MobileBar } from "./mobile-bar";
 
@@ -19,7 +18,6 @@ export function SiteShell({ footer, children }: { footer?: ReactNode; children: 
       </main>
       {footer}
       <MobileBar />
-      <SectionLids />
     </>
   );
 }

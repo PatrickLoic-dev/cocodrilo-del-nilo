@@ -67,12 +67,12 @@ export default async function CityPage({ params }: Props) {
             <li key={service.label} className="border-t border-tone-rule">
               <Link
                 href={serviceHref(service, city.slug)}
-                className="group/service title flex items-center justify-between gap-3 py-5 text-t6 text-tone-title no-underline transition-colors duration-(--d-ui) hover:text-tone-accent"
+                className="title flex items-center justify-between gap-3 py-5 text-t6 text-tone-title no-underline transition-colors duration-(--d-ui) hover:text-tone-accent"
               >
                 {service.label}
                 <span
                   aria-hidden="true"
-                  className="text-[1.125rem] text-tone-accent transition-transform duration-(--d-ui) ease-sortie group-hover/service:translate-x-1"
+                  className="text-[1.125rem] text-tone-accent"
                 >
                   →
                 </span>

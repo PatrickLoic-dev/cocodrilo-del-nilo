@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import clsx from "clsx";
 import { caseHref, cases, caseTags, type CaseTag } from "@/content/cas";
-import { Swap } from "@/components/motion/swap";
 import { ChipGroup } from "@/components/ui/chips";
 
 const filters = (["Tous", ...caseTags] as const).map((id) => ({ id, label: id }));
@@ -21,7 +20,7 @@ export function CaseList() {
       <p role="status" className="sr-only">
         {visible.length} cas affichés
       </p>
-      <Swap id={filter} className="flex flex-col border-b border-tone-rule">
+      <div className="flex flex-col border-b border-tone-rule">
         {visible.map((item) => {
           const href = caseHref(item);
           const body = (
@@ -48,7 +47,7 @@ export function CaseList() {
             </div>
           );
         })}
-      </Swap>
+      </div>
     </>
   );
 }

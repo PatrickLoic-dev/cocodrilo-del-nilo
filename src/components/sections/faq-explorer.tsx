@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { faqGroups } from "@/content/faq";
-import { Swap } from "@/components/motion/swap";
 import { ChipGroup } from "@/components/ui/chips";
 import { WhatsAppTextLink } from "@/components/ui/contact-button";
 import { FaqSplit } from "@/components/ui/faq";
@@ -56,7 +55,7 @@ export function FaqExplorer() {
         <p role="status" className="sr-only">
           {count} {count > 1 ? "questions affichées" : "question affichée"}
         </p>
-        <Swap id={theme} className="flex flex-col gap-18">
+        <div className="flex flex-col gap-18">
           {groups.map((group) => (
             <FaqSplit key={group.title} items={group.items} openFirst={group.title === faqGroups[0]?.title}>
               <SectionTitle className="max-w-105!">{group.title}</SectionTitle>
@@ -67,7 +66,7 @@ export function FaqExplorer() {
               Aucune question ne correspond. <WhatsAppTextLink>Posez-nous la vôtre sur WhatsApp</WhatsAppTextLink>.
             </p>
           )}
-        </Swap>
+        </div>
       </Section>
     </>
   );

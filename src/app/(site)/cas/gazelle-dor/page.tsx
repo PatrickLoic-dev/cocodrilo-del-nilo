@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { gazelle } from "@/content/cas";
-import { CrocLine } from "@/components/motion/croc-line";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button";
 import { Accent, Lead, PageTitle, RuleColumns, Section, SectionTitle, Stats, Tags } from "@/components/ui/section";
@@ -16,7 +15,6 @@ export default function GazelleStoryPage() {
   return (
     <>
       <Section photo="bijoux" priority className="min-h-205" inner="gap-7 py-section">
-        <CrocLine className="absolute top-8 right-gutter w-[min(26rem,60vw)] text-blanc max-md:hidden" />
         <Breadcrumb items={[{ label: "Cas clients", href: "/cas" }, { label: "Gazelle d'Or" }]} />
         <PageTitle>
           Gazelle d'Or :

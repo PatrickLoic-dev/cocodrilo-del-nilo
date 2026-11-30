@@ -47,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${fraunces.variable} ${dmSans.variable} ${dmMono.variable}`}>
+    <html lang="fr" className={`${fraunces.variable} ${dmSans.variable} ${dmMono.variable}`}>
       <body className="tone-noir font-sans antialiased">{children}</body>
     </html>
   );

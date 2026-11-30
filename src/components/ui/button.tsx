@@ -6,13 +6,13 @@ type Variant = "primary" | "solid" | "outline";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-full border font-semibold no-underline select-none " +
-  "transition-[background-color,color,border-color,scale] duration-(--d-ui) ease-sortie active:scale-97 active:duration-(--d-micro)";
+  "inline-flex items-center justify-center gap-2 rounded-full border font-semibold no-underline select-none " +
+  "transition-[background-color,color,border-color] duration-(--d-ui) ease-sortie";
 
 const variants: Record<Variant, string> = {
   // L'action à faire : vert, blanc au survol
   primary:
-    "border-transparent bg-vert text-noir hover:bg-blanc active:bg-vert-actif disabled:bg-ligne disabled:text-gris disabled:active:scale-100",
+    "border-transparent bg-vert text-noir hover:bg-blanc active:bg-vert-actif disabled:bg-ligne disabled:text-gris",
   // Encre pleine du ton courant, pour les fonds blancs et verts
   solid: "border-transparent bg-tone-title text-tone-bg hover:bg-vert-profond hover:text-blanc",
   // Contour qui se remplit au survol
@@ -33,13 +33,8 @@ export function buttonClass({
   return clsx(base, variants[variant], sizes[size], className);
 }
 
-/** Flèche qui glisse de 4 px au survol du bouton */
 export function Arrow() {
-  return (
-    <span aria-hidden="true" className="transition-transform duration-(--d-ui) ease-sortie group-hover/btn:translate-x-1">
-      →
-    </span>
-  );
+  return <span aria-hidden="true">→</span>;
 }
 
 type Shared = { variant?: Variant; size?: Size; arrow?: boolean };

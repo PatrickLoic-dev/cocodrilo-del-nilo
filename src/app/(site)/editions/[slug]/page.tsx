@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { editions, findEdition } from "@/content/editions";
 import { orderHref } from "@/lib/order";
-import { Counter } from "@/components/motion/counter";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { TierPicker } from "@/components/sections/tier-picker";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -67,9 +66,7 @@ export default async function EditionPage({ params }: Props) {
         <SectionTitle>{edition.proof.title}</SectionTitle>
         <Lead>{edition.proof.text}</Lead>
         <div className="flex flex-wrap items-baseline gap-4">
-          <span className="display text-[3.5rem] leading-none">
-            <Counter value={edition.proof.value} />
-          </span>
+          <span className="display text-[3.5rem] leading-none whitespace-nowrap">{edition.proof.value}</span>
           <span className="text-body text-tone-lead">{edition.proof.label}</span>
         </div>
         <TextLink href={edition.proof.href} className="self-start">

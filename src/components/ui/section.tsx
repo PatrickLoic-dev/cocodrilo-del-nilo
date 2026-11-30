@@ -2,7 +2,6 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { ComponentProps, ReactNode } from "react";
 import type { PhotoKey } from "@/content/photos";
-import { Counter } from "@/components/motion/counter";
 import { PhotoBackdrop } from "./photo";
 
 export type Tone = "noir" | "blanc" | "gris" | "photo";
@@ -16,13 +15,13 @@ type SectionProps = Omit<ComponentProps<"section">, "children"> & {
 } & ({ tone?: Exclude<Tone, "photo">; photo?: undefined; priority?: undefined } | { tone?: "photo"; photo: PhotoKey; priority?: boolean });
 
 /**
- * Section pleine largeur. Son ton donne leurs couleurs à tous ses enfants, et `data-tone`
- * déclenche la bascule (motion/section-lids). Avec une photo, le contenu s'aligne en bas.
+ * Section pleine largeur. Son ton donne leurs couleurs à tous ses enfants.
+ * Avec une photo, le contenu s'aligne en bas.
  */
 export function Section({ tone = "blanc", photo, priority, inner = "gap-10 py-section", className, children, ...props }: SectionProps) {
   const surface: Tone = photo ? "photo" : tone;
   return (
-    <section data-tone={surface} className={clsx("relative", tones[surface], photo && "isolate flex items-end overflow-hidden", className)} {...props}>
+    <section className={clsx("relative", tones[surface], photo && "isolate flex items-end overflow-hidden", className)} {...props}>
       {photo && <PhotoBackdrop photo={photo} sizes="100vw" priority={priority} />}
       <div className={clsx("wrap flex flex-col", inner)}>{children}</div>
     </section>
@@ -128,8 +127,8 @@ export function Stats({
       {items.map((item, i) => (
         <div key={item.label} className="flex flex-col-reverse justify-end gap-2.5 border-t border-tone-rule pt-5.5 pb-2">
           <dt className="text-body text-tone-body">{item.label}</dt>
-          <dd className={clsx("display", statSizes[size], i === highlight && "text-tone-accent")}>
-            <Counter value={item.value} />
+          <dd className={clsx("display whitespace-nowrap", statSizes[size], i === highlight && "text-tone-accent")}>
+            {item.value}
           </dd>
         </div>
       ))}

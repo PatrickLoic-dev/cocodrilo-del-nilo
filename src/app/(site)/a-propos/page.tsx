@@ -35,7 +35,7 @@ const TEAM = 4;
 export default function AboutPage() {
   return (
     <>
-      <section data-tone="noir" aria-label="À propos" className="tone-noir relative overflow-hidden">
+      <section aria-label="À propos" className="tone-noir relative overflow-hidden">
         <div className="wrap relative z-2 flex flex-col gap-10 pt-section-sm">
           <PageTitle>
             Le crocodile ne laisse rien <Accent>au hasard.</Accent>

@@ -6,7 +6,6 @@ import { photos } from "@/content/photos";
 import { telHref, whatsAppHref } from "@/content/site";
 import { cities } from "@/content/villes";
 import { FooterBar } from "@/components/layout/footer";
-import { StrikeTitle } from "@/components/motion/strike";
 import { CaseCard } from "@/components/sections/case-card";
 import { HomeEditionGrid } from "@/components/sections/edition-cards";
 import { HomeBrief } from "@/components/sections/home-brief";
@@ -40,14 +39,14 @@ function Crocodile() {
 export default function HomePage() {
   return (
     <>
-      <section data-tone="noir" aria-labelledby="hero-titre" className="tone-noir relative overflow-hidden">
+      <section aria-labelledby="hero-titre" className="tone-noir relative overflow-hidden">
         <div className="wrap relative z-2 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-section-sm">
           <div className="min-w-0 flex-[999_1_40rem]">
-            <StrikeTitle id="hero-titre" className="display text-hero tracking-[-0.035em]">
+            <h1 id="hero-titre" className="display text-hero tracking-[-0.035em]">
               On observe.
               <br />
               Puis on frappe <Accent>juste.</Accent>
-            </StrikeTitle>
+            </h1>
           </div>
           <div className="flex max-w-110 min-w-0 flex-[1_1_21.25rem] flex-col gap-6 pb-3">
             <p className="text-lead text-tone-lead">
