@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+/*
+ * Design system v2 « Noir, blanc, vert doux » — Cocodrilo del Nilo.
+ * Source : canvas « Cocodrilo del Nilo — Refonte immersive », phases 03 et 05.
+ * Règle 60 / 30 / 10 : noir, blanc, vert. Profondeur par contraste, jamais par l'ombre
+ * (seule exception de la maquette : la navigation en verre fumé).
+ */
+
+@theme {
+  /* Palette fermée : seules les couleurs de la marque existent */
+  --color-*: initial;
+
+  /* Marque */
+  --color-noir: #0b0b0b;
+  --color-blanc: #ffffff;
+  --color-vert: #a8e6b8;
+  --color-vert-actif: #8fd3a2;
+  --color-vert-profond: #1f6b43;
+
+  /* Complémentaires, sous 2 % : erreurs sur noir / sur blanc */
+  --color-rose: #f2b8b0;
+  --color-brique: #b23a2e;
+
+  /* Neutres sombres → clairs */
+  --color-graphite: #1a1a1a;
+  --color-graphite-clair: #262626;
+  --color-ligne: #2b2b2b;
+  --color-charbon: #3a3a3a;
+  --color-ardoise: #5e5e5e;
+  --color-gris: #a3a3a3;
+  --color-brume: #cfcfcf;
+  --color-craie: #e8e8e8;
+  --color-filet: #e3e3e0;
+  --color-papier: #f2f2f0;
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  /* Échelle fluide */
+  --text-*: initial;
+  --text-hero: clamp(3rem, 1.6rem + 6.4vw, 8.5rem);
+  --text-hero--line-height: 0.9;
+  --text-h1: clamp(3rem, 1.8rem + 5vw, 7rem);
+  --text-h1--line-height: 0.92;
+  --text-h1-md: clamp(2.75rem, 1.6rem + 4.4vw, 6rem);
+  --text-h1-md--line-height: 0.92;
+  --text-h1-sm: clamp(2.5rem, 1.6rem + 3.6vw, 5.5rem);
+  --text-h1-sm--line-height: 0.92;
+  --text-h2: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --text-h2--line-height: 1;
+  --text-quote: clamp(3rem, 2rem + 5vw, 7rem);
+  --text-quote--line-height: 1;
+  --text-row: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+  --text-row--line-height: 1;
+  --text-card: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --text-card--line-height: 1;
+  --text-stat-lg: clamp(3rem, 2rem + 3vw, 5rem);
+  --text-stat-lg--line-height: 1;
+  --text-stat-md: clamp(2.75rem, 2rem + 2.6vw, 4.75rem);
+  --text-stat-md--line-height: 1;
+  --text-stat-sm: clamp(2.25rem, 1.6rem + 1.8vw, 3.5rem);
+  --text-stat-sm--line-height: 1;
+  --text-t1: 3rem;
+  --text-t1--line-height: 1;
+  --text-t2: 2.5rem;
+  --text-t2--line-height: 1;
+  --text-t3: 2.125rem;
+  --text-t3--line-height: 1.15;
+  --text-t4: 1.75rem;
+  --text-t4--line-height: 1.15;
+  --text-t5: 1.625rem;
+  --text-t5--line-height: 1.15;
+  --text-t6: 1.375rem;
+  --text-t6--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.6;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-crumb: 0.8125rem;
+  --text-crumb--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.5;
+
+  /* Rythme vertical des sections */
+  --spacing-section: clamp(4rem, 8vw, 7.5rem);
+  --spacing-section-lg: clamp(4rem, 8vw, 8rem);
+  --spacing-section-sm: clamp(3rem, 6vw, 6rem);
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+
+  /* Ruptures 480 · 768 · 1024 · 1280, mobile-first */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: initial;
+
+  /* Mouvement : une attente calme, puis une arrivée nette. Mêmes courbes dans lib/gsap.ts */
+  --ease-observe: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-strike: cubic-bezier(0.2, 1.3, 0.3, 1);
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Tons : une surface déclare ses encres, ses enfants ne les codent jamais en dur.
+ * Le même composant fonctionne sur noir, blanc, gris, vert ou photo.
+ */
+@theme inline {
+  --color-tone-bg: var(--tone-bg);
+  --color-tone-title: var(--tone-title);
+  --color-tone-lead: var(--tone-lead);
+  --color-tone-body: var(--tone-body);
+  --color-tone-label: var(--tone-label);
+  --color-tone-accent: var(--tone-accent);
+  --color-tone-rule: var(--tone-rule);
+  --color-tone-line: var(--tone-line);
+}
+
+:root {
+  --d-micro: 120ms;
+  --d-ui: 220ms;
+  --header-h: 5.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-noir);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100dvh;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* Focus : 3 px, vert doux sur sombre, vert profond sur clair */
+  :focus-visible {
+    outline: 3px solid var(--tone-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-vert);
+    color: var(--color-noir);
+  }
+}
+
+/* ---------- Tons ---------- */
+
+@utility tone-noir {
+  --tone-bg: var(--color-noir);
+  --tone-title: var(--color-blanc);
+  --tone-lead: var(--color-brume);
+  --tone-body: var(--color-gris);
+  --tone-label: var(--color-gris);
+  --tone-accent: var(--color-vert);
+  --tone-rule: var(--color-ligne);
+  --tone-line: var(--color-ligne);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+@utility tone-graphite {
+  --tone-bg: var(--color-graphite);
+  --tone-title: var(--color-blanc);
+  --tone-lead: var(--color-brume);
+  --tone-body: var(--color-gris);
+  --tone-label: var(--color-gris);
+  --tone-accent: var(--color-vert);
+  --tone-rule: var(--color-ligne);
+  --tone-line: var(--color-ligne);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+/* Sur photo, les encres secondaires montent d'un cran pour rester AA */
+@utility tone-photo {
+  --tone-bg: var(--color-noir);
+  --tone-title: var(--color-blanc);
+  --tone-lead: var(--color-brume);
+  --tone-body: var(--color-craie);
+  --tone-label: var(--color-brume);
+  --tone-accent: var(--color-vert);
+  --tone-rule: var(--color-ligne);
+  --tone-line: var(--color-ligne);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+@utility tone-blanc {
+  --tone-bg: var(--color-blanc);
+  --tone-title: var(--color-noir);
+  --tone-lead: var(--color-charbon);
+  --tone-body: var(--color-charbon);
+  --tone-label: var(--color-ardoise);
+  --tone-accent: var(--color-vert-profond);
+  --tone-rule: var(--color-noir);
+  --tone-line: var(--color-filet);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+@utility tone-gris {
+  --tone-bg: var(--color-papier);
+  --tone-title: var(--color-noir);
+  --tone-lead: var(--color-charbon);
+  --tone-body: var(--color-charbon);
+  --tone-label: var(--color-ardoise);
+  --tone-accent: var(--color-vert-profond);
+  --tone-rule: var(--color-noir);
+  --tone-line: var(--color-filet);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+/* Le vert signale ce qu'il faut regarder ou faire : toutes les encres passent au noir */
+@utility tone-vert {
+  --tone-bg: var(--color-vert);
+  --tone-title: var(--color-noir);
+  --tone-lead: var(--color-noir);
+  --tone-body: var(--color-noir);
+  --tone-label: var(--color-noir);
+  --tone-accent: var(--color-noir);
+  --tone-rule: rgb(11 11 11 / 0.2);
+  --tone-line: rgb(11 11 11 / 0.2);
+  background-color: var(--tone-bg);
+  color: var(--tone-title);
+}
+
+/* ---------- Mise en page ---------- */
+
+@utility wrap {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Grilles fluides de la maquette : cols-fit-55 = colonnes d'au moins 220 px */
+@utility cols-fit-* {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--spacing) * --value(integer))), 1fr));
+}
+@utility cols-fill-* {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--spacing) * --value(integer))), 1fr));
+}
+
+/* Verre fumé : barre « pastille » et panneaux de menu */
+@utility glass {
+  background-color: rgb(20 20 20 / 0.72);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(20px);
+}
+
+/* Voile posé sur chaque photo de fond */
+@utility photo-veil {
+  background-image: linear-gradient(180deg, rgb(11 11 11 / 0.3), rgb(11 11 11 / 0.62) 55%, rgb(11 11 11 / 0.88));
+}
+
+/* ---------- Typographie ---------- */
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone-label);
+}
+
+/* ---------- Mouvement ---------- */
+
+/*
+ * L'affût : le titre du héros attend 1,5 s avant de frapper (components/motion/strike.tsx).
+ * Sans JavaScript ou en mouvement réduit, il est visible d'emblée ; si le script ne
+ * charge pas, l'animation de secours le révèle.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-strike] {
+    opacity: 0;
+    animation: strike-secours 1ms linear 4s forwards;
+  }
+}
+@keyframes strike-secours {
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * La bascule : deux paupières de la couleur précédente, fente verte au milieu.
+ * GSAP pose data-lid puis anime --lid de 1 (fermé) à 0 (ouvert).
+ */
+[data-lid] {
+  --lid-h: 20svh;
+}
+[data-lid]::before,
+[data-lid]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 5;
+  height: calc(var(--lid-h) * var(--lid, 0));
+  background: var(--lid-color);
+  pointer-events: none;
+}
+/* 1 px de recouvrement : pas de liseré clair quand la section tombe sur un demi-pixel */
+[data-lid]::before {
+  top: -1px;
+  border-bottom: 3px solid var(--color-vert);
+}
+[data-lid]::after {
+  top: calc(var(--lid-h) * (2 - var(--lid, 0)));
+  border-top: 3px solid var(--color-vert);
+}
+[data-lid="noir"],
+[data-lid="photo"] {
+  --lid-color: var(--color-noir);
+}
+[data-lid="blanc"] {
+  --lid-color: var(--color-blanc);
+}
+[data-lid="gris"] {
+  --lid-color: var(--color-papier);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 150ms !important;
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+}
+
+/* ---------- Impression (reçu de commande) ---------- */
+
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+  [data-lid]::before,
+  [data-lid]::after {
+    content: none;
+  }
+}
